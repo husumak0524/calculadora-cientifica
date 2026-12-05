@@ -60,4 +60,28 @@ public class CalculadoraTest {
         Calculadora calc = new Calculadora();
         assertThrows(ArithmeticException.class, () -> calc.raizCuadrada(-4.0));
     }
+
+    @Test
+    void exponencialDeCeroEsUno() {
+        Calculadora calc = new Calculadora();
+        assertEquals(1.0, calc.exponencial(0.0), 0.0001);
+    }
+
+    @Test
+    void exponencialDeUnoEsE() {
+        Calculadora calc = new Calculadora();
+        assertEquals(2.718281828, calc.exponencial(1.0), 0.0001);
+    }
+
+    @Test
+    void exponencialDeDos() {
+        Calculadora calc = new Calculadora();
+        assertEquals(7.389056099, calc.exponencial(2.0), 0.0001);
+    }
+
+    @Test
+    void exponencialDeNumeroNegativo() {
+        Calculadora calc = new Calculadora();
+        assertEquals(0.367879441, calc.exponencial(-1.0), 0.0001);
+    }
 }
