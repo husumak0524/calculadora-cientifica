@@ -2,6 +2,9 @@ package com.hugo.calculadora;
 
 public class Calculadora {
 
+    private static final double PRECISION = 1e-9;
+    private static final int MAX_ITERACIONES = 100;
+
     public double sumar(double a, double b) {
         return a + b;
     }
@@ -21,6 +24,10 @@ public class Calculadora {
         return a / b;
     }
 
+    /**
+     * Raiz cuadrada por el metodo de Newton:
+     * x(n+1) = (x(n) + a / x(n)) / 2
+     */
     public double raizCuadrada(double a) {
         if (a < 0) {
             throw new ArithmeticException("No existe la raiz cuadrada de un numero negativo");
@@ -29,17 +36,17 @@ public class Calculadora {
             return 0;
         }
         double x = a >= 1 ? a : 1;
-        for (int i = 0; i < 100; i++) {
+        for (int i = 0; i < MAX_ITERACIONES; i++) {
             double siguiente = dividir(sumar(x, dividir(a, x)), 2);
-            double diferencia = restar(siguiente, x);
-            if (diferencia < 0) {
-                diferencia = restar(0, diferencia);
-            }
-            if (diferencia < 0.000000001) {
+            if (valorAbsoluto(restar(siguiente, x)) < PRECISION) {
                 return siguiente;
             }
             x = siguiente;
         }
         return x;
+    }
+
+    private double valorAbsoluto(double x) {
+        return x < 0 ? restar(0, x) : x;
     }
 }
