@@ -36,4 +36,28 @@ public class CalculadoraTest {
         Calculadora calc = new Calculadora();
         assertThrows(ArithmeticException.class, () -> calc.dividir(5.0, 0.0));
     }
+
+    @Test
+    void raizCuadradaDeNumeroExacto() {
+        Calculadora calc = new Calculadora();
+        assertEquals(3.0, calc.raizCuadrada(9.0), 0.0001);
+    }
+
+    @Test
+    void raizCuadradaDeNumeroNoExacto() {
+        Calculadora calc = new Calculadora();
+        assertEquals(1.41421356, calc.raizCuadrada(2.0), 0.0001);
+    }
+
+    @Test
+    void raizCuadradaDeCeroEsCero() {
+        Calculadora calc = new Calculadora();
+        assertEquals(0.0, calc.raizCuadrada(0.0), 0.0001);
+    }
+
+    @Test
+    void raizCuadradaDeNumeroNegativoLanzaExcepcion() {
+        Calculadora calc = new Calculadora();
+        assertThrows(ArithmeticException.class, () -> calc.raizCuadrada(-4.0));
+    }
 }
