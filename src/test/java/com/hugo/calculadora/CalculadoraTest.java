@@ -17,4 +17,10 @@ public class CalculadoraTest {
         Calculadora calc = new Calculadora();
         assertEquals(2.0, calc.restar(5.0, 3.0), 0.0001);
     }
+
+    @Test
+    void multiplicarDosNumeros() {
+        Calculadora calc = new Calculadora();
+        assertEquals(12.0, calc.multiplicar(4.0, 3.0), 0.0001);
+    }
 }
