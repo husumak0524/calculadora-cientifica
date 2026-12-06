@@ -47,8 +47,7 @@ public class Calculadora {
     }
 
     /**
-     * Exponencial con base e mediante la serie de Taylor:
-     * e^x = 1 + x + x^2/2! + x^3/3! + ...
+     * Exponencial con base e.
      * Para x negativo se usa e^(-x) = 1 / e^x.
      * Para x mayor que 1 se usa e^x = (e^(x/2))^2, para que la serie converja rapido.
      */
@@ -60,6 +59,15 @@ public class Calculadora {
             double mitad = exponencial(dividir(x, 2));
             return multiplicar(mitad, mitad);
         }
+        return serieDeTaylor(x);
+    }
+
+    /**
+     * Serie de Taylor para x entre 0 y 1:
+     * e^x = 1 + x + x^2/2! + x^3/3! + ...
+     * Cada termino se obtiene del anterior: termino(n) = termino(n-1) * x / n
+     */
+    private double serieDeTaylor(double x) {
         double termino = 1;
         double suma = 1;
         for (int n = 1; n <= MAX_ITERACIONES; n++) {
